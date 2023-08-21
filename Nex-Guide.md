@@ -9,3 +9,5 @@ You need require `nex` to get function
 ```lua
 local class = require('nex')
 ```
+
+Let is [begin](https://github.com/TehnoTheDragon/nex/wiki/Basics)?
