@@ -158,3 +158,34 @@ local playerA = Player("A")
 print(playerA:getName())
 ```
 ##### Actually you may bypass this easily, you can still have access to methods of another class and not put them into inheritance table.
+
+---
+
+# Casting
+You can cast one class to another  
+In this chapter will be used classes from `Inheritance` chapter
+```lua
+local playerA = Player("A")
+local entityA = playerA:cast(Entity)
+print(entityA:getName()) -- A
+entityA.name = "XYZ"
+print(entityA:getName()) -- XYZ
+print(playerA:getName()) -- [Player]: A
+entityA:cast()
+print(playerA:getName()) -- [Player]: XYZ
+```
+##### Due to how Lua(u) is designed, it is was probably impossible to automatically update original data from casted class
+
+---
+
+# Instance Of
+This built-in method in each instance allow you to check if object is instance of some class
+```lua
+local A = class "A" {}
+local B = class "B" {}
+
+local a = A()
+
+print(a:instanceOf(A)) -- true
+print(a:instanceOf(B)) -- false
+```
