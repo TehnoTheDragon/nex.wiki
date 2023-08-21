@@ -52,3 +52,80 @@ To create an instance you need call your class
 local myInstance = MyClass("Hello", 10, true)
 myInstance:doWork()
 ```
+
+---
+
+# Operator Overloading
+Nex have a tool to make operator overloading easier  
+For example Vector2 will be used like reference to show how it is works
+
+```lua
+local Vector2 = class "Vector2" {}
+
+function Vector2:init(x, y)
+    self.x = x
+    self.y = y
+end
+
+function Vector2:__tostring()
+    return string.format("%.4f, %.4f", self.x, self.y)
+end
+
+Vector2.operator.add(function(self, other)
+    self.x += other.x
+    self.y += other.y
+end, "Vector2")
+
+Vector2.operator.add(function(self, x)
+    self.x += x
+    self.y += x
+end, "number")
+
+Vector2.operator.mul(function(self, x)
+    self.x *= x
+    self.y *= x
+end, "number")
+
+Vector2.operator.mul(function(self, other)
+    self.x *= other.x
+    self.y *= other.y
+end, "Vector2")
+```
+As you can see, you may add multiple operator overloads, each overload depends on type of arguments which you need to provide after an overload function.
+###### It's Luau code not Lua!
+
+Now let is test
+```lua
+local position = Vector2(0, 0)
+print(position) -- 0, 0
+
+position += 5
+print(position) -- 5, 5
+
+position += position
+print(position) -- 10, 10
+
+position *= 3
+print(position) -- 30, 30
+```
+
+### Here is list of operators you may overload
+| Operator | Metamethod |
+|:-:|:-:|
+| add | __add |
+| sub | __sub |
+| mul | __mul |
+| div | __div |
+| mod | __mod |
+| pow | __pow |
+| neg | __unm |
+| equal | __eq |
+| lessThan | __lt |
+| lessEqual | __le |
+| garbage | __gc |
+| concat | __concat |
+| len | __len |
+| call | __call |
+| mode | __mode |
+| tostring | __tostring |
+###### Some could lead to errors due to been untested!
