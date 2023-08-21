@@ -1,9 +1,6 @@
-# Nex Guide
-It is small guide about how to use nex.
-
 Guide is more for Luau developers than Lua but Luau syntax is almost same like Lua, hope it will help for Lua developers too
 
-## Context
+# Context
 This part of code will be used as context, so you will know where do we get all `requires`.  
 You need require `nex` to get function
 ```lua
@@ -18,7 +15,7 @@ The class function return another function which take a table of other classes i
 ```lua
 local MyClass = class "MyClass" {}
 ```
-###### The class return another function to make code neater just
+##### The class return another function to make code neater just
 
 ## Constructor & Destructor
 Both methods are optional if you want not to use constructor or destructor you may not define them.
@@ -92,7 +89,7 @@ Vector2.operator.mul(function(self, other)
 end, "Vector2")
 ```
 As you can see, you may add multiple operator overloads, each overload depends on type of arguments which you need to provide after an overload function.
-###### It's Luau code not Lua!
+##### It's Luau code not Lua!
 
 Now let is test
 ```lua
@@ -128,4 +125,36 @@ print(position) -- 30, 30
 | call | __call |
 | mode | __mode |
 | tostring | __tostring |
-###### Some could lead to errors due to been untested!
+##### Some could lead to errors due to not been tested yet
+
+---
+
+# Inheritance
+You can create your class based of other classes by put class(es) in "second" argument when create a new class
+
+Here is example
+```lua
+local Entity = class "Entity" {}
+
+function Entity:init(name)
+	self.name = name
+end
+
+function Entity:getName()
+	return self.name
+end
+
+local Player = class "Player" {Entity}
+
+function Player:init(name)
+	self:super("Entity", name)
+end
+
+function Player:getName()
+	return "[Player]: " .. Entity.getName(self)
+end
+
+local playerA = Player("A")
+print(playerA:getName())
+```
+##### Actually you may bypass this easily, you can still have access to methods of another class and not put them into inheritance table.
