@@ -124,7 +124,12 @@ print(position) -- 30, 30
 | len | __len |
 | call | __call |
 | mode | __mode |
-| tostring | __tostring |
+| AND | __band |
+| OR | __bor |
+| XOR | __bxor |
+| NOT | __bnot |
+| LS | __shl |
+| RS | __shr |
 ##### Some could lead to errors due to not been tested yet
 
 ---
